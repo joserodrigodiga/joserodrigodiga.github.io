@@ -9,7 +9,7 @@ Portfolio website of JR, an aspiring data analyst.
 
 - Part 1: [Menu Performance Analysis (Excel)](https://github.com/joserodrigodiga/excel-menu-performance-analysis)
 - Part 2: [SQL Menu Questions (SQL)](https://github.com/joserodrigodiga/sql-menu-questions)
-- Part 3: Interactive Dashboard (Data Studio), in progress
+- Part 3: [Data Studio Menu Performance Dashboard](https://github.com/joserodrigodiga/data-studio-menu-performance-dashboard)
 
 ## Tools
 Excel, SQL, Data Studio
