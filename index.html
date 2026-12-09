@@ -137,10 +137,12 @@ p,li{max-width:70ch}
 .case .project.todo{background:transparent}
 .case h3.sub{font-family:Montserrat,system-ui,sans-serif; font-size:1.2rem; margin:1.75rem 0 .75rem}
 @media (min-width:900px){.case{padding:2rem}}
-.proc-tabs{display:flex; gap:.5rem; margin-bottom:1rem}
-.proc-tab{width:2.6rem; height:2.6rem; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); color:var(--text); font-weight:700; font-size:1rem; cursor:pointer; transition:background-color .2s, border-color .2s}
+.proc-tabs{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem}
+.proc-tab{display:inline-flex; align-items:center; gap:.45rem; padding:.4rem .85rem .4rem .4rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:.9rem; cursor:pointer; transition:background-color .2s, border-color .2s, color .2s}
+.proc-tab .n{display:flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--line); font-size:.8rem}
 .proc-tab:hover{border-color:var(--accent)}
-.proc-tab.active{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+.proc-tab.active{border-color:var(--accent); color:var(--accent)}
+.proc-tab.active .n{background:var(--accent); color:var(--bg)}
 .proc-panel{display:none; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .proc-panel.active{display:block}
 .proc-panel h3{margin:0 0 .4rem; font-family:Montserrat,system-ui,sans-serif; font-size:1.15rem}
@@ -290,12 +292,12 @@ p,li{max-width:70ch}
     <section id="process">
      <h2>How I work</h2>
      <div class="proc-tabs" role="tablist" aria-label="Analysis steps">
-      <button type="button" role="tab" class="proc-tab active" aria-selected="true">1</button>
-      <button type="button" role="tab" class="proc-tab" aria-selected="false">2</button>
-      <button type="button" role="tab" class="proc-tab" aria-selected="false">3</button>
-      <button type="button" role="tab" class="proc-tab" aria-selected="false">4</button>
-      <button type="button" role="tab" class="proc-tab" aria-selected="false">5</button>
-      <button type="button" role="tab" class="proc-tab" aria-selected="false">6</button>
+      <button type="button" role="tab" class="proc-tab active" aria-selected="true"><span class="n">1</span>Define</button>
+      <button type="button" role="tab" class="proc-tab" aria-selected="false"><span class="n">2</span>Clean</button>
+      <button type="button" role="tab" class="proc-tab" aria-selected="false"><span class="n">3</span>Analyze</button>
+      <button type="button" role="tab" class="proc-tab" aria-selected="false"><span class="n">4</span>Verify</button>
+      <button type="button" role="tab" class="proc-tab" aria-selected="false"><span class="n">5</span>Visualize</button>
+      <button type="button" role="tab" class="proc-tab" aria-selected="false"><span class="n">6</span>Recommend</button>
      </div>
      <div class="proc-panels">
       <div class="proc-panel active" role="tabpanel">
