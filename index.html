@@ -143,6 +143,12 @@ p,li{max-width:70ch}
 .proc-tab:hover{border-color:var(--accent)}
 .proc-tab.active{border-color:var(--accent); color:var(--accent)}
 .proc-tab.active .n{background:var(--accent); color:var(--bg)}
+.proc-tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-bottom:1rem}
+.proc-tab{width:100%; flex-direction:column; justify-content:center; gap:.35rem; padding:.65rem .25rem; border-radius:12px; font-size:.8rem}
+@media (min-width:700px){
+  .proc-tabs{grid-template-columns:repeat(6,1fr)}
+  .proc-tab{flex-direction:row; gap:.5rem; padding:.6rem .5rem; border-radius:999px; font-size:.9rem}
+}
 .proc-panel{display:none; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .proc-panel.active{display:block}
 .proc-panel h3{margin:0 0 .4rem; font-family:Montserrat,system-ui,sans-serif; font-size:1.15rem}
