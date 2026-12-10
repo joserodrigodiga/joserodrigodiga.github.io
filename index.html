@@ -137,6 +137,8 @@ p,li{max-width:70ch}
 .case .project.todo{background:transparent}
 .case h3.sub{font-family:Montserrat,system-ui,sans-serif; font-size:1.2rem; margin:1.75rem 0 .75rem}
 @media (min-width:900px){.case{padding:2rem}}
+.question .tools-used{margin-top:.6rem; font-size:.85rem; color:var(--muted)}
+.question .tools-used strong{font-family:Inter,system-ui,sans-serif; font-size:.85rem; display:inline; margin:0; color:var(--text)}
 .proc-tabs{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem}
 .proc-tab{display:inline-flex; align-items:center; gap:.45rem; padding:.4rem .85rem .4rem .4rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--text); font-weight:600; font-size:.9rem; cursor:pointer; transition:background-color .2s, border-color .2s, color .2s}
 .proc-tab .n{display:flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--line); font-size:.8rem}
@@ -147,7 +149,7 @@ p,li{max-width:70ch}
 .proc-tab{width:100%; flex-direction:column; justify-content:center; gap:.35rem; padding:.65rem .25rem; border-radius:12px; font-size:.8rem}
 @media (min-width:700px){
   .proc-tabs{grid-template-columns:repeat(6,1fr)}
-  .proc-tab{flex-direction:row; gap:.5rem; padding:.6rem .5rem; border-radius:999px; font-size:.9rem}
+  .proc-tab{flex-direction:column; gap:.5rem; padding:.75rem .5rem; border-radius:12px; font-size:.9rem}
 }
 .proc-panel{display:none; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .proc-panel.active{display:block}
@@ -239,6 +241,7 @@ p,li{max-width:70ch}
       <div class="question">
         <strong>Menu Performance Analysis for 2027 Store Planning</strong>
         <p>A 3-part analysis of 13 months of daily sales to help choose items for the planned new store's menu in 2027.</p>
+        <p class="tools-used"><strong>Tools:</strong> Excel · SQL (SQLite) · Data Studio · Google Sheets</p>
         <p class="data-note"><strong>Data note:</strong> Figures are scaled to protect the business owner's financial information. Rankings, trends and shares reflect the real patterns.</p>
       </div>
       
@@ -267,7 +270,7 @@ p,li{max-width:70ch}
       </div>
 
       <div class="project">
-        <h3>Part 3: Data Studio Menu Performance Interactive Dashboard</h3>
+        <h3>Part 3: Data Studio Interactive Dashboard</h3>
         <p class="tools">Data Studio, Google Sheets</p>
         <a href="https://github.com/joserodrigodiga/data-studio-menu-performance-dashboard"><img class="thumb" src="menu-dashboard-overview.png" alt="Data Studio Menu Performance Dashboard" loading="lazy"></a>
         <p>An interactive version of the Excel analysis with KPI scorecards, charts, ranked candidates table, and filters for date, category, and item.</p>
@@ -278,7 +281,7 @@ p,li{max-width:70ch}
       </div>
       </div>
 
-      <h3 class="sub">Key Findings</h3>
+      <h3 class="sub">Key findings</h3>
       <ul class="finds">
         <li>Cheese Burger (S2), Cheese Burger & Fries (S4), Hotsilog Topper (RT1), Sharksfin Topper (RT4), and Overload Topper (RT5) rank highest in their groups on daily units, trend, and consistency.</li>
         <li>Sandwich-Combo is the largest category at 39% of revenue.</li>
@@ -286,7 +289,7 @@ p,li{max-width:70ch}
       </ul>
       <p class="note">Results are candidates, pending margin review, owner feedback, prep time and ingredient availability.</p>
 
-      <h3 class="sub">Key Limitations</h3>
+      <h3 class="sub">Key limitations</h3>
       <ul class="finds">
         <li>No cost data, so Items were ranked by sales, not profit.</li>
         <li>Data ends Sep 30, 2026. Sundays and closures were excluded.</li>
@@ -342,6 +345,8 @@ p,li{max-width:70ch}
           <li>Excel</li>
           <li>SQL</li>
           <li>SQLite</li>
+          <li>Python</li>
+          <li>Pandas</li>
           <li>Google Sheets</li>
         </ul>
       </div>
@@ -355,7 +360,7 @@ p,li{max-width:70ch}
       </div>
 
       <div class="skill-group">
-        <h3>Data work</h3>
+        <h3>Core competencies</h3>
         <ul class="skills">
           <li>Data cleaning</li>
           <li>Data analysis</li>
