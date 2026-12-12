@@ -157,6 +157,14 @@ p,li{max-width:70ch}
 .proc-panel p{margin:0; max-width:none}
 .skill-group{margin-bottom:1.25rem}
 .skill-group h3{font-family:Montserrat,system-ui,sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .5rem}
+.bg-cards{display:grid; gap:1rem; margin-top:1.5rem}
+.bg-card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.bg-card h3{margin:0 0 .75rem; font-family:Montserrat,system-ui,sans-serif; font-size:1.15rem; color:var(--accent)}
+.bg-card p{margin:0 0 .35rem; max-width:none}
+.bg-title{font-weight:600}
+.bg-meta{color:var(--muted); font-size:.9rem}
+.bg-item + .bg-item{margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--line)}
+@media (min-width:900px){.bg-cards{grid-template-columns:1fr 1fr; align-items:start}}
 .contact-card{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; padding:2rem 1.25rem; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .contact-lead{font-size:1.05rem; margin:0 auto 1.5rem; max-width:48ch}
 .contact-card .btns + .btns{margin-top:.75rem}
@@ -229,11 +237,6 @@ p,li{max-width:70ch}
         <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
     </div>
-
-    <section id="about">
-     <h2>About</h2>
-     <p>I hold a Bachelor's degree in Mathematics from Laguna State Polytechnic University Main Campus, where my thesis gave me my first hands-on experience with statistical analysis. Before moving into data, I worked as a business operations support for a food micro business and as an encoder at a local government office. Those roles taught me how much good decisions depends on accurate and well-organized records, which is where "Clean records. Clear numbers." comes from.</p>
-    </section>
    
     <section id="projects">
       <h2>Featured project</h2>
@@ -337,8 +340,7 @@ p,li{max-width:70ch}
     </section>
    
     <section id="skills">
-      <h2>Skills</h2>
-
+      <h2>Tech stack and skills</h2>
       <div class="skill-group">
         <h3>Analysis tools</h3>
         <ul class="skills">
@@ -373,8 +375,31 @@ p,li{max-width:70ch}
       </div>
     </section>
 
+    <section id="about">
+     <h2>About me</h2>
+     <p>I hold a Bachelor's degree in Mathematics from Laguna State Polytechnic University Main Campus, where my thesis gave me my first hands-on experience with statistical analysis. Before moving into data, I worked as a business operations support for a food micro business and as an encoder at a local government office. Those roles taught me how much good decisions depends on accurate and well-organized records, which is where "Clean records. Clear numbers." comes from.</p>
+     
+     <div class="bg-card">
+      <h3>Experience</h3>
+      <div class="bg-item">
+       <p class="bg-title">Encoder & Frontliner</p>
+       <p class="bg-meta">Provincial Government of Laguna · Jan 2025 - Jun 2025</p>
+      </div>
+      <div class="bg-item">
+       <p class="bg-title">Business Operations Support</p>
+       <p class="bg-meta">KSimple Food House (Kappu Potet’o) · Oct 2022 - Dec 2024</p>
+      </div>
+     </div>
+
+     <div class="bg-card">
+      <h3>Education</h3>
+      <p class="bg-title">BS Mathematics</p>
+      <p class="bg-meta">Laguna State Polytechnic University Main Campus · 2022</p>
+     </div>
+    </section>
+
     <section id="contact">
-      <h2>Contact</h2>
+      <h2>Let's connect</h2>
       <div class="contact-card">
         <p class="contact-lead">I'm open to entry-level Data, Business, and Operations Analyst roles. Feel free to reach out if you're looking for someone who can turn data into practical business decisions.</p>
         <div class="btns">
@@ -384,7 +409,7 @@ p,li{max-width:70ch}
           <a class="btn ghost" href="https://www.linkedin.com/in/jrdiga">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/joserodrigodiga">GitHub</a>
         </div>
-        <p class="contact-meta">Based in Santa Cruz, Laguna, Philippines. I usually reply within a day.</p>
+        <p class="contact-meta">Based in Santa Cruz, Laguna, Philippines.</p>
       </div>
     </section>
 
