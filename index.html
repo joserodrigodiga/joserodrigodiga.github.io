@@ -160,13 +160,15 @@ p,li{max-width:70ch}
 .bg-cards{display:grid; gap:.75rem; margin-top:1.5rem}
 .bg-heading{margin:.75rem 0 0; font-family:Montserrat,system-ui,sans-serif; font-size:1.15rem; color:var(--accent)}
 .bg-heading:first-child{margin-top:0}
-.bg-card{display:grid; gap:.15rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1rem 1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.bg-card p{margin:0; max-width:none}
+.bg-card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.25rem 1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.bg-item{display:grid; gap:.15rem; padding:1rem 0}
+.bg-item + .bg-item{border-top:1px solid var(--line)}
+.bg-item p{margin:0; max-width:none}
 .bg-title{font-weight:600}
 .bg-meta{color:var(--muted); font-size:.9rem}
 .bg-year{color:var(--muted); font-size:.85rem; margin-top:.5rem}
 @media (min-width:700px){
-  .bg-card{grid-template-columns:1fr auto; column-gap:1.5rem}
+  .bg-item{grid-template-columns:1fr auto; column-gap:1.5rem}
   .bg-title,.bg-meta{grid-column:1}
   .bg-year{grid-column:2; grid-row:1; margin-top:0; text-align:right}
 }
@@ -355,7 +357,8 @@ p,li{max-width:70ch}
           <li>SQLite</li>
           <li>Python</li>
           <li>Pandas</li>
-          <li>Github</li>
+          <li>NumPy</li>
+          <li>GitHub</li>
         </ul>
       </div>
 
@@ -385,24 +388,28 @@ p,li{max-width:70ch}
      <p>I hold a Bachelor's degree in Mathematics from Laguna State Polytechnic University Main Campus, where my thesis gave me my first hands-on experience with statistical analysis. Before moving into data, I worked as a business operations support for a food micro business and as an encoder at a local government office. Those roles taught me how much good decisions depends on accurate and well-organized records, which is where "Clean records. Clear numbers." comes from.</p>
      
      <div class="bg-cards">
-
+      
       <h3 class="bg-heading">Experience</h3>
       <div class="bg-card">
-       <p class="bg-title">Encoder & Frontliner</p>
-       <p class="bg-meta">Provincial Government of Laguna</p>
-       <p class="bg-year">Jan 2025 – Jun 2025</p>
-      </div>
-      <div class="bg-card">
-       <p class="bg-title">Business Operations Support</p>
-       <p class="bg-meta">KSimple Food House (Kappu Potet’o)</p>
-       <p class="bg-year">Oct 2022 – Dec 2024</p>
+       <div class="bg-item">
+        <p class="bg-title">Encoder & Frontliner</p>
+        <p class="bg-meta">Provincial Government of Laguna</p>
+        <p class="bg-year">Jan 2025 – Jun 2025</p>
+       </div>
+       <div class="bg-item">
+        <p class="bg-title">Business Operations Support</p>
+        <p class="bg-meta">KSimple Food House (Kappu Potet’o)</p>
+        <p class="bg-year">Oct 2022 – Dec 2024</p>
+       </div>
       </div>
 
       <h3 class="bg-heading">Education</h3>
       <div class="bg-card">
-       <p class="bg-title">BS Mathematics</p>
-       <p class="bg-meta">Laguna State Polytechnic University Main Campus</p>
-       <p class="bg-year">Jul 2018 – Sep 2022</p>
+       <div class="bg-item">
+        <p class="bg-title">BS Mathematics</p>
+        <p class="bg-meta">Laguna State Polytechnic University Main Campus</p>
+        <p class="bg-year">Jul 2018 – Sep 2022</p>
+       </div>
       </div>
       
      </div>
