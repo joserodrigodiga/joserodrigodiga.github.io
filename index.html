@@ -51,6 +51,7 @@ nav a:hover{color:var(--accent)}
 }
 .btn.primary{background:var(--accent); color:var(--bg)}
 .btn.ghost{color:var(--accent)}
+button.btn{background:transparent; font:inherit; font-weight:600; cursor:pointer}
 section{padding:2rem 0}
 h2{font-family:Montserrat,system-ui,sans-serif; font-size:1.6rem; margin:0 0 1rem}
 .question{
@@ -208,6 +209,8 @@ p,li{max-width:70ch}
 .overview h4{margin:1.25rem 0 .35rem; font-family:Montserrat,system-ui,sans-serif; font-size:.95rem; color:var(--accent)}
 .overview p,.overview li{max-width:none; font-size:.95rem}
 .overview ul{margin:0; padding-left:1.2rem}
+.overview-open{display:block; margin:1rem 0 1.25rem}
+@media (max-width:699px){.overview-open{width:100%; text-align:center}}
 </style>
 </head>
 <body>
@@ -217,10 +220,10 @@ p,li{max-width:70ch}
     <a class="brand" href="#top">JR</a>
     <div class="nav-right">
       <nav id="site-nav" aria-label="Main">
+        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#process">Process</a>
         <a href="#skills">Skills</a>
-        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <button id="theme-toggle" class="theme-btn" aria-label="Switch between light and dark mode">
@@ -452,9 +455,9 @@ p,li{max-width:70ch}
 
   <h4>Key findings</h4>
   <ul>
-    <li>1. Cheese Burger (S2), Cheese Burger & Fries (S4), Hotsilog Topper (RT1), Sharksfin Topper (RT4), and Overload Topper (RT5) rank highest in their groups on daily units, trend, and consistency.</li>
-    <li>2. Sandwich-Combo is the largest category at 39% of revenue.</li>
-    <li>3. Sales peaked in Jan and Jul 2026, and sales per open day rose 35.7% recently.</li>
+    <li>Cheese Burger (S2), Cheese Burger & Fries (S4), Hotsilog Topper (RT1), Sharksfin Topper (RT4), and Overload Topper (RT5) rank highest in their groups on daily units, trend, and consistency.</li>
+    <li>Sandwich-Combo is the largest category at 39% of revenue.</li>
+    <li>Sales peaked in Jan and Jul 2026, and sales per open day rose 35.7% recently.</li>
   </ul>
 
   <h4>Key limitations</h4>
