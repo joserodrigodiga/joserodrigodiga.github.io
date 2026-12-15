@@ -214,8 +214,10 @@ header.top{background:var(--bg); background:color-mix(in srgb, var(--bg) 70%, tr
 .overview h4{margin:1.25rem 0 .35rem; font-family:Montserrat,system-ui,sans-serif; font-size:.95rem; color:var(--accent)}
 .overview p,.overview li{max-width:none; font-size:.95rem}
 .overview ul{margin:0; padding-left:1.2rem}
-.overview-open{display:block; margin:1rem 0 1.25rem}
+.overview-open{display:flex; width:fit-content; margin:1rem 0 1.25rem}
 @media (max-width:699px){.overview-open{width:100%; text-align:center}}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem}
+.btn svg{width:18px; height:18px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 body{position:relative}
 body::before{
   content:""; position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none;
@@ -266,8 +268,8 @@ body::before{
       <p>Hi, I'm JR, a data analyst. I use Excel, SQL and Data Visualization tools to answer business questions with clear and honest analysis.</p>
       <p>It started with watching sports on TV. Whenever I see a stat or a ranking, I can't help asking what's behind it. Volleyball is where it shows up most. After a match, I check the numbers and ask why my team's reception dipped, who should start next set to strengthen the floor defense, or why they lost despite making fewer errors. Now I bring that same habit to business data.</p>
       <div class="btns">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn primary" href="#projects">View projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+        <a class="btn ghost" href="#contact">Get in touch<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       </div>
     </div>
 
@@ -310,7 +312,7 @@ body::before{
         <strong>Menu Performance Analysis for 2027 Store Planning</strong>
         <p>A 3-part analysis of 13 months of daily sales to help choose items for the planned new store's menu in 2027.</p>
         <p class="tools-used"><strong>Tools:</strong> Excel · SQL (SQLite) · Data Studio · Google Sheets</p>
-        <button type="button" class="btn ghost overview-open">View project overview</button>
+        <button type="button" class="btn ghost overview-open">View project overview<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button>
         <p class="data-note"><strong>Data note:</strong> Figures are scaled to protect the business owner's financial information. Rankings, trends and shares reflect the real patterns.</p>
       </div>
       
@@ -432,11 +434,11 @@ body::before{
       <div class="contact-card">
         <p class="contact-lead">I'm open to entry-level Data, Business, and Operations Analyst roles. Feel free to reach out if you're looking for someone who can turn data into practical business decisions.</p>
         <div class="btns">
-          <a class="btn primary" href="mailto:joserodrigodiga@gmail.com">joserodrigodiga@gmail.com</a>
+          <a class="btn primary" href="mailto:joserodrigodiga@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>joserodrigodiga@gmail.com</a>
         </div>
         <div class="btns">
-          <a class="btn ghost" href="https://www.linkedin.com/in/jrdiga">LinkedIn ↗</a>
-          <a class="btn ghost" href="https://github.com/joserodrigodiga">GitHub ↗</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/jrdiga">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="btn ghost" href="https://github.com/joserodrigodiga">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </div>
         <p class="contact-meta">Based in Santa Cruz, Laguna, Philippines.</p>
       </div>
