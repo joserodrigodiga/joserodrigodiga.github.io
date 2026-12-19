@@ -42,6 +42,7 @@ nav a:hover{color:var(--accent)}
   font-family:Montserrat,system-ui,sans-serif; font-weight:700;
   font-size:clamp(2rem,7vw,3.1rem); line-height:1.15; margin:0 0 1rem; letter-spacing:-.01em;
 }
+.hero h1 .hl{color:var(--accent); text-decoration:underline; text-decoration-thickness:.08em; text-underline-offset:.12em}
 .hero p{font-size:1.1rem; color:var(--muted); max-width:60ch; margin:0 0 1.5rem}
 .avatar{display:block; width:112px; height:112px; border-radius:50%; object-fit:cover; border:none; margin-bottom:1.25rem}
 .btns{display:flex; gap:.75rem; flex-wrap:wrap}
@@ -264,7 +265,7 @@ body::before{
         <span class="tools-line">Excel | SQL | Data Visualization</span>
        </div>
       </div>
-      <h1>Clean records.<br>Clear numbers.</h1>
+      <h1>Clean records.<br><span class ="hl">Clear numbers.</span></h1>
       <p>Hi, I'm JR, a data analyst. I use Excel, SQL and Data Visualization tools to answer business questions with clear and honest analysis.</p>
       <p>It started with watching sports on TV. Whenever I see a stat or a ranking, I can't help asking what's behind it. Volleyball is where it shows up most. After a match, I check the numbers and ask why my team's reception dipped, who should start next set to strengthen the floor defense, or why they lost despite making fewer errors. Now I bring that same habit to business data.</p>
       <div class="btns">
