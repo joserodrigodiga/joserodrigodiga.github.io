@@ -42,8 +42,9 @@ nav a:hover{color:var(--accent)}
   font-family:Montserrat,system-ui,sans-serif; font-weight:700;
   font-size:clamp(2rem,7vw,3.1rem); line-height:1.15; margin:0 0 1rem; letter-spacing:-.01em;
 }
-.hero h1 .hl{background:linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%); padding:0 .15em; margin-left:-.15em}
+.hero h1 .hl{color:var(--accent)}
 .hero p{font-size:1.1rem; color:var(--muted); max-width:60ch; margin:0 0 1.5rem}
+.mark{background:linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 35%, transparent) 60%); color:var(--text); padding:0 .15em; margin:0 -.15em}
 .avatar{display:block; width:112px; height:112px; border-radius:50%; object-fit:cover; border:none; margin-bottom:1.25rem}
 .btns{display:flex; gap:.75rem; flex-wrap:wrap}
 .btn{
@@ -266,7 +267,7 @@ body::before{
        </div>
       </div>
       <h1>Clean records.<br><span class ="hl">Clear numbers.</span></h1>
-      <p>Hi, I'm JR, a data analyst. I use Excel, SQL and Data Visualization tools to answer business questions with clear and honest analysis.</p>
+      <p>Hi, I'm JR, a data analyst. I use Excel, SQL and Data Visualization tools to answer business questions with<span class="mark">clear and honest analysis.</span></p>
       <p>It started with watching sports on TV. Whenever I see a stat or a ranking, I can't help asking what's behind it. Volleyball is where it shows up most. After a match, I check the numbers and ask why my team's reception dipped, who should start next set to strengthen the floor defense, or why they lost despite making fewer errors. Now I bring that same habit to business data.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">View projects</a>
