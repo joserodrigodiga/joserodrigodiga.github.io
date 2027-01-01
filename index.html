@@ -232,20 +232,19 @@ body::before{
   mask-image:linear-gradient(to bottom,#000 35%,transparent);
 }
 body::after{
-  --spark:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'><path d='M0 210 L100 175 L200 190 L300 120 L400 145 L500 85 L600 115 L700 60 L800 95 L900 45 L1000 75 L1200 20' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
-  content:""; position:absolute; left:0; right:0; top:100px; height:260px; z-index:-1; pointer-events:none;
-  background:var(--accent); opacity:.3;
-  -webkit-mask:var(--spark) center/100% 100% no-repeat;
-  mask:var(--spark) center/100% 100% no-repeat;
-  animation:spark 10s ease-in-out infinite;
+  content:""; position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px) 0 0/32px 32px;
+  -webkit-mask:radial-gradient(closest-side, #000, transparent) -70vw 0/70vw 100% no-repeat;
+  mask:radial-gradient(closest-side, #000, transparent) -70vw 0/70vw 100% no-repeat;
+  animation:gridpulse 9s ease-in-out infinite;
 }
-@keyframes spark{
-  0%{clip-path:inset(0 100% 0 0); opacity:0}
-  10%{opacity:.3}
-  55%,85%{clip-path:inset(0 0 0 0); opacity:.3}
-  100%{clip-path:inset(0 0 0 0); opacity:0}
+@keyframes gridpulse{
+  0%{-webkit-mask-position:-70vw 0; mask-position:-70vw 0}
+  70%,100%{-webkit-mask-position:110vw 0; mask-position:110vw 0}
 }
-@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+@media (prefers-reduced-motion:reduce){body::after{display:none}}
 </style>
 </head>
 <body>
