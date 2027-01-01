@@ -234,17 +234,19 @@ body::before{
 body::after{
   content:""; position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(420px 260px at 20% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-    radial-gradient(360px 240px at 80% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
-  background-repeat:no-repeat;
+    radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 32%, transparent), transparent) no-repeat,
+    radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent) no-repeat;
+  background-size:min(440px,70vw) min(440px,70vw), min(340px,55vw) min(340px,55vw);
+  background-position:10% 5%, 85% 60%;
   -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);
   mask-image:linear-gradient(to bottom,#000 35%,transparent);
-  animation:glowdrift 22s ease-in-out infinite alternate;
+  animation:glowdrift 26s ease-in-out infinite alternate;
 }
 @keyframes glowdrift{
-  0%{background-position:0 0, 0 0}
-  50%{background-position:120px 60px, -140px 40px}
-  100%{background-position:-80px 20px, 100px -30px}
+  0%{background-position:10% 5%, 85% 60%}
+  33%{background-position:70% 40%, 25% 10%}
+  66%{background-position:35% 80%, 75% 75%}
+  100%{background-position:90% 20%, 10% 55%}
 }
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
