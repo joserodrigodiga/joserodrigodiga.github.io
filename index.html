@@ -231,20 +231,20 @@ body::before{
   -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);
   mask-image:linear-gradient(to bottom,#000 35%,transparent);
 }
-body::after{
-  content:""; position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none;
+@property --p{syntax:'<percentage>'; inherits:false; initial-value:-50%}
+#spark-layer{position:absolute; top:100px; left:0; right:0; height:260px; z-index:-1; pointer-events:none}
+#spark-layer svg{position:absolute; inset:0; width:100%; height:100%}
+#spark-layer path{fill:none; stroke:var(--accent); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; opacity:.35}
+#grid-pulse{
+  position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none; opacity:0;
   background:
     linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px) 0 0/32px 32px,
     linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px) 0 0/32px 32px;
-  -webkit-mask:radial-gradient(closest-side, #000, transparent) -70vw 0/70vw 100% no-repeat;
-  mask:radial-gradient(closest-side, #000, transparent) -70vw 0/70vw 100% no-repeat;
-  animation:gridpulse 9s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(90deg, transparent calc(var(--p) - 22%), #000 var(--p), transparent calc(var(--p) + 22%)), linear-gradient(to bottom,#000 35%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg, transparent calc(var(--p) - 22%), #000 var(--p), transparent calc(var(--p) + 22%)), linear-gradient(to bottom,#000 35%,transparent);
+  mask-composite:intersect;
 }
-@keyframes gridpulse{
-  0%{-webkit-mask-position:-70vw 0; mask-position:-70vw 0}
-  70%,100%{-webkit-mask-position:110vw 0; mask-position:110vw 0}
-}
-@media (prefers-reduced-motion:reduce){body::after{display:none}}
 </style>
 </head>
 <body>
@@ -592,6 +592,43 @@ document.addEventListener('click',function(e){
   else if(e.target.closest('.overview-close')||e.target===d){d.close();}
 });
 </script>
- 
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){return;}
+  var layer=document.createElement('div'); layer.id='spark-layer';
+  var pulse=document.createElement('div'); pulse.id='grid-pulse';
+  document.body.appendChild(layer); document.body.appendChild(pulse);
+  var NS='http://www.w3.org/2000/svg', DRAW=4500, LIFE=9500, EVERY=8000, timer;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function spark(){
+    var w=layer.clientWidth||window.innerWidth, h=260, n=12;
+    var slope=rnd(-0.3,0.7), y0=rnd(h*0.5,h*0.9), d='';
+    for(var i=0;i<=n;i++){
+      var x=Math.round(w*i/n);
+      var y=y0-slope*h*(i/n)+rnd(-0.16*h,0.16*h);
+      y=Math.max(12,Math.min(h-12,y));
+      d+=(i?'L':'M')+x+' '+Math.round(y)+' ';
+    }
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',d);
+    svg.appendChild(path); layer.appendChild(svg);
+    var len=path.getTotalLength();
+    path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
+    path.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:DRAW,easing:'ease-in-out',fill:'forwards'});
+    var fade=svg.animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.68},{opacity:0}],{duration:LIFE,fill:'forwards'});
+    fade.onfinish=function(){svg.remove();};
+    pulse.animate([{'--p':'0%',opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.8},{'--p':'100%',opacity:0}],{duration:DRAW,easing:'ease-in-out'});
+  }
+  function start(){spark(); timer=setInterval(spark,EVERY);}
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){clearInterval(timer);}else{start();}
+  });
+  start();
+})();
+</script>
+
 </body>
 </html>
