@@ -234,7 +234,7 @@ body::before{
 @property --p{syntax:'<percentage>'; inherits:false; initial-value:-50%}
 #spark-layer{position:absolute; top:100px; left:0; right:0; height:260px; z-index:-1; pointer-events:none}
 #spark-layer svg{position:absolute; inset:0; width:100%; height:100%}
-#spark-layer path{fill:none; stroke:var(--accent); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; opacity:.35}
+#spark-layer path{fill:none; stroke:var(--accent); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; opacity:.25}
 #grid-pulse{
   position:absolute; top:0; left:0; right:0; height:720px; z-index:-1; pointer-events:none; opacity:0;
   background:
@@ -244,6 +244,24 @@ body::before{
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg, transparent calc(var(--p) - 22%), #000 var(--p), transparent calc(var(--p) + 22%)), linear-gradient(to bottom,#000 35%,transparent);
   mask-composite:intersect;
+}
+.menu-btn{transition:transform .25s ease}
+.menu-btn.open{transform:rotate(90deg)}
+
+@media (max-width:699px){
+  #site-nav{display:block; visibility:hidden; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .25s ease, transform .25s ease, visibility 0s linear .25s}
+  #site-nav.open{visibility:visible; opacity:1; transform:none; pointer-events:auto; transition:opacity .25s ease, transform .25s ease, visibility 0s}
+}
+
+.overview{opacity:0; transform:translateY(20px); transition:opacity .25s ease, transform .25s ease, overlay .25s allow-discrete, display .25s allow-discrete}
+.overview[open]{opacity:1; transform:none}
+@starting-style{.overview[open]{opacity:0; transform:translateY(20px)}}
+.overview::backdrop{background:rgba(0,0,0,0); transition:background-color .25s ease, overlay .25s allow-discrete, display .25s allow-discrete}
+.overview[open]::backdrop{background:rgba(0,0,0,.6)}
+@starting-style{.overview[open]::backdrop{background:rgba(0,0,0,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .menu-btn,#site-nav,#site-nav.open,.overview,.overview::backdrop{transition:none !important}
 }
 </style>
 </head>
@@ -449,6 +467,7 @@ body::before{
           <li>Data Studio</li>
           <li>Excel dashboards</li>
           <li>Power BI</li>
+          <li>DAX</li>
         </ul>
       </div>
 
@@ -456,10 +475,11 @@ body::before{
         <h3><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-1"/><path d="M12 18v-6"/><path d="M16 18v-3"/></svg>Core competencies</h3>
         <ul class="skills">
           <li>Data cleaning</li>
-          <li>Data analysis</li>
+          <li>Exploratory data analysis</li>
           <li>Data storytelling</li>
           <li>Trend analysis</li>
           <li>Business insights</li>
+          <li>KPI tracking</li>
         </ul>
       </div>
     </section>
@@ -546,12 +566,12 @@ body::before{
 <script>
 (function(){
   var btn=document.getElementById('menu-toggle'), nav=document.getElementById('site-nav');
-  function close(){nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰';}
-  btn.addEventListener('click',function(){
-    var open=nav.classList.toggle('open');
+  function set(open){
+    nav.classList.toggle('open',open); btn.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',open); btn.textContent=open?'✕':'☰';
-  });
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  }
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
 })();
 </script>
 
